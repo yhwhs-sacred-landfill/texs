@@ -1,54 +1,90 @@
-\documentclass[11pt]{article}
+\documentclass{article}
+
+\title{A Short Introduction to \LaTeX}
+\author{A.~U.~Thor}
+\date{\today}
 
 \begin{document}
 
-\def\foo#1{[#1]}
+\maketitle
 
-\foo{abc}
-\TeX
-\count0=42
-\the\count0
+\begin{abstract}
+This brief document demonstrates some of the most common
+features of \LaTeX: document structure, lists, mathematics,
+tables, references, and footnotes.
+\end{abstract}
 
-\hrule
-\vskip 1em
-\hbox{I'm an hbox}
-\vskip 1em
-\hskip 5em
-\hbox{I'm an hbox too}
-\vskip 1em
-\hrule
+\section{The Beginning}
 
-\def\mybox#1{
-\hrule
-\vskip 1em
-\center
-#1
-\vskip 1em
-\hrule
+Once upon a time, in a distant galaxy called
+\"O\"o\c c, there lived a computer named
+R.~J. Drofnats.
+
+Mr.~Drofnats---or ``R.J.,'' as he preferred
+to be called---was happiest when he was at work
+typesetting beautiful documents.\footnote{
+Some say he even read the manuals for fun.
 }
 
-\mybox{Boop beep I'm a box.}
+\section{Things R.J. Liked}
 
-\newlength{\mylength}
-\setlength{\mylength}{\dimexpr(\baselineskip)}
+Among his favorite activities were:
 
-\def\mytable#1#2{
-\parindent=0pt
-\vskip 1em
-\hrule
-\vbox{
-    \vrule width 0.2px height \mylength depth 0pt
-    \noindent #1
-    \hfill
-    \vrule width 0.2px height \mylength depth 0pt
-    \hfill
-    \noindent #2
-    \vrule width 0.2px height \mylength depth 0pt
-}
-\hrule
-\vskip 1em
-}
+\begin{itemize}
+    \item arranging paragraphs,
+    \item numbering sections automatically,
+    \item generating tables of contents,
+    \item and making references work correctly.
+\end{itemize}
 
-\mytable{On the one hand}{On the other hand.}
+For example, Section~\ref{sec:math}
+contains a mathematical formula.
+
+\section{Mathematics}
+\label{sec:math}
+
+Unlike ordinary typewriters, \LaTeX\ makes
+it easy to typeset mathematics.
+
+The famous quadratic formula is
+
+\[
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+\]
+
+Inline mathematics such as $e^{i\pi}+1=0$
+fits naturally into a paragraph.
+
+\section{Tables}
+
+R.J. also enjoyed tables:
+
+\begin{center}
+\begin{tabular}{lcr}
+\hline
+Name & Year & Score \\
+\hline
+Alice & 2025 & 98 \\
+Bob   & 2026 & 87 \\
+Carol & 2027 & 93 \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Conclusion}
+
+This document contains:
+
+\begin{enumerate}
+    \item a title,
+    \item sections,
+    \item a footnote,
+    \item cross-references,
+    \item mathematics,
+    \item lists,
+    \item and a table.
+\end{enumerate}
+
+Not bad for a few dozen lines of source code.
 
 \end{document}
