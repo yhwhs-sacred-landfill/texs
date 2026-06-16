@@ -4,6 +4,8 @@ DVI        := $(MAIN).dvi
 LATEX      := latex -interaction=nonstopmode 
 PDFLATEX   := pdflatex -interaction=nonstopmode 
 
+default: pdf
+
 dvi: $(DVI) opendvi
 
 pdf: $(PDF) openpdf
