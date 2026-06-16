@@ -1,14 +1,24 @@
-MAIN       := main
+MAIN       := latex
 PDF        := $(MAIN).pdf
-TEX        := luatex -interaction=nonstopmode 
+DVI        := $(MAIN).dvi
+LATEX      := latex -interaction=nonstopmode 
+PDFLATEX   := pdflatex -interaction=nonstopmode 
 
-all: $(PDF) open
+dvi: $(DVI) opendvi
+
+pdf: $(PDF) openpdf
+
+$(DVI): $(MAIN).tex
+	$(LATEX) $(MAIN).tex
 
 $(PDF): $(MAIN).tex
-	$(TEX) $(MAIN).tex
+	$(PDFLATEX) $(MAIN).tex
 
-open:
+opendvi:
+	@xdg-open $(DVI) >/dev/null 2>&1 &
+
+openpdf:
 	@xdg-open $(PDF) >/dev/null 2>&1 &
 
 clean:
-	rm -rf *.log *.pdf
+	rm -rf *.log *.pdf *.aux *.pdf *.dvi

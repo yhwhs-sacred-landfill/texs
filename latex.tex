@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+
+\begin{document}
+
+\def\foo#1{[#1]}
+
+\foo{abc}
+\TeX
+\count0=42
+\the\count0
+
+\hrule
+\vskip 1em
+\hbox{I'm an hbox}
+\vskip 1em
+\hskip 5em
+\hbox{I'm an hbox too}
+\vskip 1em
+\hrule
+
+\def\mybox#1{
+\hrule
+\vskip 1em
+\center
+#1
+\vskip 1em
+\hrule
+}
+
+\mybox{Boop beep I'm a box.}
+
+\newlength{\mylength}
+\setlength{\mylength}{\dimexpr(\baselineskip)}
+
+\def\mytable#1#2{
+\parindent=0pt
+\vskip 1em
+\hrule
+\vbox{
+    \vrule width 0.2px height \mylength depth 0pt
+    \noindent #1
+    \hfill
+    \vrule width 0.2px height \mylength depth 0pt
+    \hfill
+    \noindent #2
+    \vrule width 0.2px height \mylength depth 0pt
+}
+\hrule
+\vskip 1em
+}
+
+\mytable{On the one hand}{On the other hand.}
+
+\end{document}
