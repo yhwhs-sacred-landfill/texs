@@ -5,7 +5,7 @@ EDITOR	   := vim
 
 export TEXMFVAR ?= $(CURDIR)/.texlive/texmf-var
 
-default: pdf
+default: clean pdf
 
 edit:
 	$(EDITOR) $(MAIN).tex

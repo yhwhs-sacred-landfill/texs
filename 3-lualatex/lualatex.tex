@@ -287,6 +287,39 @@
 \newcommand{\phis}[1]{\WritePaleoHebrewIsaiahScroll{#1}}
 
 % ============================================================
+% Tutorial helpers
+% ============================================================
+
+\newcommand{\CommandLine}[1]{%
+    \par\smallskip
+    \noindent\begingroup\footnotesize\ttfamily\textdir TLT\detokenize{#1}\par\endgroup
+}
+
+\newcommand{\TutorialExample}[2]{%
+    \par\smallskip
+    \vspace{1em}
+    \noindent\textbf{#1}%
+    \vspace{1em}
+    \CommandLine{#2}%
+    \vspace{1em}
+    \noindent #2
+    \vspace{1em}
+    \par
+}
+
+\newcommand{\TutorialExampleWithCommand}[3]{%
+    \par\smallskip
+    \vspace{1em}
+    \noindent\textbf{#1}%
+    \vspace{1em}
+    \CommandLine{#2}%
+    \vspace{1em}
+    \noindent #3
+    \vspace{1em}
+    \par
+}
+
+% ============================================================
 % Lua: generate text only
 % ============================================================
 
@@ -345,243 +378,175 @@
 
 \section{The Sequence}
 
+\CommandLine{\directlua{historydemo.count()}}
+
 \directlua{historydemo.count()}
 
 \section{Cuneiform}
 
 \directlua{historydemo.period("Cuneiform", "c. 3200 BCE onward")}
 
-\WriteCuneiform{𒀭𒂗𒆤}
+\TutorialExampleWithCommand{Long command}{\WriteCuneiform{<cuneiform text>}}{\WriteCuneiform{𒀭𒂗𒆤}}
 
-Short alias:
-
-\cun{𒀭𒂗𒆤}
+\TutorialExampleWithCommand{Short alias}{\cun{<cuneiform text>}}{\cun{𒀭𒂗𒆤}}
 
 \section{Egyptian Hieroglyphs}
 
 \directlua{historydemo.period("Egyptian hieroglyphs", "c. 3200 BCE onward")}
 
-\WriteEgyptianHieroglyphs{𓀀𓁐𓂀𓃀𓆣}
+\TutorialExampleWithCommand{Long command}{\WriteEgyptianHieroglyphs{<hieroglyphs>}}{\WriteEgyptianHieroglyphs{𓀀𓁐𓂀𓃀𓆣}}
 
-Short alias:
-
-\egy{𓀀𓁐𓂀𓃀𓆣}
+\TutorialExampleWithCommand{Short alias}{\egy{<hieroglyphs>}}{\egy{𓀀𓁐𓂀𓃀𓆣}}
 
 \section{Proto-Sinaitic}
 
 \directlua{historydemo.period("Proto-Sinaitic", "c. 1800--1500 BCE")}
 
-Fifteenth-century style:
+\TutorialExample{Fifteenth-century style}{\WriteProtoSinaiticFifteenthCentury{ABGDHWZXJY}}
 
-\WriteProtoSinaiticFifteenthCentury{ABGDHWZXJY}
+\TutorialExample{Thirteenth-century style}{\WriteProtoSinaiticThirteenthCentury{ABGDHWZXJY}}
 
-Thirteenth-century style:
+\TutorialExample{Izbet Sartah style}{\WriteProtoSinaiticIzbetSartah{ABGDHWZXJY}}
 
-\WriteProtoSinaiticThirteenthCentury{ABGDHWZXJY}
+\TutorialExampleWithCommand{Best Hebrew-codepoint style}{\WriteProtoSinaiticBest{<Hebrew-codepoint text>}}{\WriteProtoSinaiticBest{אבגדהוזחטי}}
 
-Izbet Sartah style:
+\TutorialExample{Fifteenth-century alias}{\psxv{ABGDHWZXJY}}
 
-\WriteProtoSinaiticIzbetSartah{ABGDHWZXJY}
+\TutorialExample{Thirteenth-century alias}{\psxiii{ABGDHWZXJY}}
 
-Best Hebrew-codepoint style:
+\TutorialExample{Izbet Sartah alias}{\psis{ABGDHWZXJY}}
 
-\WriteProtoSinaiticBest{אבגדהוזחטי}
-
-Aliases:
-
-\psxv{ABGDHWZXJY}
-
-\psxiii{ABGDHWZXJY}
-
-\psis{ABGDHWZXJY}
-
-\psb{אבגדהוזחטי}
+\TutorialExampleWithCommand{Best Hebrew-codepoint alias}{\psb{<Hebrew-codepoint text>}}{\psb{אבגדהוזחטי}}
 
 \section{Ugaritic}
 
 \directlua{historydemo.period("Ugaritic alphabetic cuneiform", "c. 1400--1200 BCE")}
 
-\WriteUgaritic{𐎀𐎁𐎂𐎃𐎄}
+\TutorialExampleWithCommand{Long command}{\WriteUgaritic{<Ugaritic text>}}{\WriteUgaritic{𐎀𐎁𐎂𐎃𐎄}}
 
-Short alias:
-
-\uga{𐎀𐎁𐎂𐎃𐎄}
+\TutorialExampleWithCommand{Short alias}{\uga{<Ugaritic text>}}{\uga{𐎀𐎁𐎂𐎃𐎄}}
 
 \section{Phoenician}
 
 \directlua{historydemo.period("Phoenician", "c. 1050 BCE onward")}
 
-\WritePhoenician{𐤀𐤁𐤂𐤃𐤄}
+\TutorialExampleWithCommand{Long command}{\WritePhoenician{<Phoenician text>}}{\WritePhoenician{𐤀𐤁𐤂𐤃𐤄}}
 
-Short alias:
-
-\phn{𐤀𐤁𐤂𐤃𐤄}
+\TutorialExampleWithCommand{Short alias}{\phn{<Phoenician text>}}{\phn{𐤀𐤁𐤂𐤃𐤄}}
 
 \section{Paleo-Hebrew}
 
 \directlua{historydemo.period("Paleo-Hebrew", "c. 1000--500 BCE")}
 
-Standard:
+\TutorialExample{Standard}{\WritePaleoHebrewStandard{ABGDHWZXJY}}
 
-\WritePaleoHebrewStandard{ABGDHWZXJY}
+\TutorialExampleWithCommand{Robo, Hebrew codepoints}{\WritePaleoHebrewRobo{<Hebrew-codepoint text>}}{\WritePaleoHebrewRobo{אבגדהוזחטי}}
 
-Robo, Hebrew codepoints:
+\TutorialExample{Tel Zayit}{\WritePaleoHebrewTelZayit{ABGDHWZXJY}}
 
-\WritePaleoHebrewRobo{אבגדהוזחטי}
+\TutorialExample{Gezer}{\WritePaleoHebrewGezer{ABGDHWZXJY}}
 
-Tel Zayit:
+\TutorialExample{Tel Dan}{\WritePaleoHebrewTelDan{ABGDHWZXJY}}
 
-\WritePaleoHebrewTelZayit{ABGDHWZXJY}
+\TutorialExample{Moabite}{\WritePaleoHebrewMoabite{ABGDHWZXJY}}
 
-Gezer:
+\TutorialExample{Siloam}{\WritePaleoHebrewSiloam{ABGDHWZXJY}}
 
-\WritePaleoHebrewGezer{ABGDHWZXJY}
+\TutorialExample{Ketef Hinnom A}{\WritePaleoHebrewKetefHinnomA{ABGDHWZXJY}}
 
-Tel Dan:
+\TutorialExample{Ketef Hinnom B}{\WritePaleoHebrewKetefHinnomB{ABGDHWZXJY}}
 
-\WritePaleoHebrewTelDan{ABGDHWZXJY}
+\TutorialExample{Lachish A}{\WritePaleoHebrewLachishA{ABGDHWZXJY}}
 
-Moabite:
+\TutorialExample{Lachish B}{\WritePaleoHebrewLachishB{ABGDHWZXJY}}
 
-\WritePaleoHebrewMoabite{ABGDHWZXJY}
+\TutorialExample{Lachish C}{\WritePaleoHebrewLachishC{ABGDHWZXJY}}
 
-Siloam:
+\TutorialExample{Isaiah Scroll}{\WritePaleoHebrewIsaiahScroll{ABGDHWZXJY}}
 
-\WritePaleoHebrewSiloam{ABGDHWZXJY}
+\TutorialExample{Standard alias}{\phs{ABGDHWZXJY}}
 
-Ketef Hinnom A:
+\TutorialExampleWithCommand{Robo alias}{\phr{<Hebrew-codepoint text>}}{\phr{אבגדהוזחטי}}
 
-\WritePaleoHebrewKetefHinnomA{ABGDHWZXJY}
+\TutorialExample{Tel Zayit alias}{\phtz{ABGDHWZXJY}}
 
-Ketef Hinnom B:
+\TutorialExample{Gezer alias}{\phg{ABGDHWZXJY}}
 
-\WritePaleoHebrewKetefHinnomB{ABGDHWZXJY}
+\TutorialExample{Tel Dan alias}{\phtd{ABGDHWZXJY}}
 
-Lachish A:
+\TutorialExample{Moabite alias}{\phm{ABGDHWZXJY}}
 
-\WritePaleoHebrewLachishA{ABGDHWZXJY}
+\TutorialExample{Siloam alias}{\phsi{ABGDHWZXJY}}
 
-Lachish B:
+\TutorialExample{Ketef Hinnom A alias}{\phka{ABGDHWZXJY}}
 
-\WritePaleoHebrewLachishB{ABGDHWZXJY}
+\TutorialExample{Ketef Hinnom B alias}{\phkb{ABGDHWZXJY}}
 
-Lachish C:
+\TutorialExample{Lachish A alias}{\phla{ABGDHWZXJY}}
 
-\WritePaleoHebrewLachishC{ABGDHWZXJY}
+\TutorialExample{Lachish B alias}{\phlb{ABGDHWZXJY}}
 
-Isaiah Scroll:
+\TutorialExample{Lachish C alias}{\phlc{ABGDHWZXJY}}
 
-\WritePaleoHebrewIsaiahScroll{ABGDHWZXJY}
-
-Aliases:
-
-\phs{ABGDHWZXJY}
-
-\phr{אבגדהוזחטי}
-
-\phtz{ABGDHWZXJY}
-
-\phg{ABGDHWZXJY}
-
-\phtd{ABGDHWZXJY}
-
-\phm{ABGDHWZXJY}
-
-\phsi{ABGDHWZXJY}
-
-\phka{ABGDHWZXJY}
-
-\phkb{ABGDHWZXJY}
-
-\phla{ABGDHWZXJY}
-
-\phlb{ABGDHWZXJY}
-
-\phlc{ABGDHWZXJY}
-
-\phis{ABGDHWZXJY}
+\TutorialExample{Isaiah Scroll alias}{\phis{ABGDHWZXJY}}
 
 \section{Imperial Aramaic}
 
 \directlua{historydemo.period("Imperial Aramaic", "c. 900 BCE onward")}
 
-\WriteImperialAramaic{𐡀𐡁𐡂𐡃𐡄}
+\TutorialExampleWithCommand{Long command}{\WriteImperialAramaic{<Imperial Aramaic text>}}{\WriteImperialAramaic{𐡀𐡁𐡂𐡃𐡄}}
 
-Short alias:
-
-\iar{𐡀𐡁𐡂𐡃𐡄}
+\TutorialExampleWithCommand{Short alias}{\iar{<Imperial Aramaic text>}}{\iar{𐡀𐡁𐡂𐡃𐡄}}
 
 \section{Square Hebrew}
 
 \directlua{historydemo.period("Square Hebrew", "c. 500 BCE onward")}
 
-David:
+\TutorialExampleWithCommand{David}{\WriteHebrewDavid{<Hebrew text>}}{\WriteHebrewDavid{בראשית ברא אלהים}}
 
-\WriteHebrewDavid{בראשית ברא אלהים}
+\TutorialExampleWithCommand{Ezra}{\WriteHebrewEzra{<Hebrew text>}}{\WriteHebrewEzra{בראשית ברא אלהים}}
 
-Ezra:
+\TutorialExampleWithCommand{Other}{\WriteHebrewOther{<Hebrew text>}}{\WriteHebrewOther{בראשית ברא אלהים}}
 
-\WriteHebrewEzra{בראשית ברא אלהים}
+\TutorialExampleWithCommand{Square}{\WriteHebrewSquare{<Hebrew text>}}{\WriteHebrewSquare{בראשית ברא אלהים}}
 
-Other:
+\TutorialExample{Hebrew from Lua}{\WriteHebrewDavid{\directlua{historydemo.hebrew()}}}
 
-\WriteHebrewOther{בראשית ברא אלהים}
+\TutorialExampleWithCommand{David alias}{\hbd{<Hebrew text>}}{\hbd{בראשית ברא אלהים}}
 
-Square:
+\TutorialExampleWithCommand{Ezra alias}{\hbe{<Hebrew text>}}{\hbe{בראשית ברא אלהים}}
 
-\WriteHebrewSquare{בראשית ברא אלהים}
+\TutorialExampleWithCommand{Other alias}{\hbo{<Hebrew text>}}{\hbo{בראשית ברא אלהים}}
 
-Hebrew from Lua:
-
-\WriteHebrewDavid{\directlua{historydemo.hebrew()}}
-
-Aliases:
-
-\hbd{בראשית ברא אלהים}
-
-\hbe{בראשית ברא אלהים}
-
-\hbo{בראשית ברא אלהים}
-
-\hbs{בראשית ברא אלהים}
+\TutorialExampleWithCommand{Square alias}{\hbs{<Hebrew text>}}{\hbs{בראשית ברא אלהים}}
 
 \section{Greek}
 
 \directlua{historydemo.period("Greek alphabet", "c. 800 BCE onward")}
 
-\WriteGreek{Ελληνικά}
+\TutorialExampleWithCommand{Long command}{\WriteGreek{<Greek text>}}{\WriteGreek{Ελληνικά}}
 
-Greek from Lua:
+\TutorialExample{Greek from Lua}{\WriteGreek{\directlua{historydemo.greek()}}}
 
-\WriteGreek{\directlua{historydemo.greek()}}
-
-Short alias:
-
-\grk{Ελληνικά}
+\TutorialExampleWithCommand{Short alias}{\grk{<Greek text>}}{\grk{Ελληνικά}}
 
 \section{Latin}
 
 \directlua{historydemo.period("Latin alphabet", "c. 700 BCE onward")}
 
-\WriteLatin{The quick brown fox jumps over the lazy dog.}
+\TutorialExample{Long command}{\WriteLatin{The quick brown fox jumps over the lazy dog.}}
 
-Short alias:
-
-\lat{Sphinx of black quartz, judge my vow.}
+\TutorialExample{Short alias}{\lat{Sphinx of black quartz, judge my vow.}}
 
 \section{Traditional Chinese}
 
 \directlua{historydemo.period("Traditional Chinese", "oracle-bone roots c. 1200 BCE; traditional characters later standard forms")}
 
-\WriteTraditionalChinese{繁體中文}
+\TutorialExampleWithCommand{Long command}{\WriteTraditionalChinese{<Traditional Chinese text>}}{\WriteTraditionalChinese{繁體中文}}
 
-Traditional Chinese from Lua:
+\TutorialExample{Traditional Chinese from Lua}{\WriteTraditionalChinese{\directlua{historydemo.traditional_chinese()}}}
 
-\WriteTraditionalChinese{\directlua{historydemo.traditional_chinese()}}
-
-Short alias:
-
-\tch{文字的歷史也是人的歷史。}
+\TutorialExampleWithCommand{Short alias}{\tch{<Traditional Chinese text>}}{\tch{文字的歷史也是人的歷史。}}
 
 \section{Conclusion}
 
