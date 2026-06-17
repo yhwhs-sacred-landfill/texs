@@ -6,75 +6,34 @@
 
 \newcommand{\LocalFontPath}{./fonts/}
 
+% ============================================================
+% Base / modern fonts
+% ============================================================
+
 \setmainfont{FreeSerif}
-\newfontfamily\EnglishFont{FreeSerif}
+\newfontfamily\LatinFont{FreeSerif}
 \newfontfamily\GreekFont{FreeSerif}
 \newfontfamily\RussianFont{FreeSerif}
 
-% ------------------------------------------------------------
-% Ancient / historical fonts
-% ------------------------------------------------------------
+% ============================================================
+% Fonts in rough historical order
+% ============================================================
 
-\newfontfamily\Cun[
+% c. 3200 BCE onward: Sumerian / Akkadian cuneiform
+\newfontfamily\CuneiformFont[
     Path=\LocalFontPath,
     Scale=1.22
 ]{noto-sans-cuneiform-regular.ttf}
 
-\newfontfamily\UgariticFont[
-    Path=\LocalFontPath,
-    Scale=1.22
-]{noto-sans-ugaritic-regular.ttf}
-
-\newfontfamily\AramaicFont[
-    Path=\LocalFontPath,
-    Scale=1.22
-]{noto-sans-imperial-aramaic-regular.ttf}
-
-\newfontfamily\PhoenicianFont[
-    Path=\LocalFontPath,
-    Scale=1.22
-]{noto-sans-phoenician-regular.ttf}
-
-\newfontfamily\EgyptianFont[
+% c. 3200 BCE onward: Egyptian hieroglyphs
+\newfontfamily\EgyptianHieroglyphsFont[
     Path=\LocalFontPath,
     Renderer=HarfBuzz,
     Scale=1.9,
     FakeBold=2.0
 ]{egyptian-hieroglyphs-regular-noto-sans.ttf}
 
-% ------------------------------------------------------------
-% Hebrew fonts
-% ------------------------------------------------------------
-
-\newfontfamily\HebrewDavidFont[
-    Path=\LocalFontPath,
-    Script=Hebrew,
-    BoldFont=hebrew-david-bold.ttf,
-    Scale=1.22
-]{hebrew-david.ttf}
-
-\newfontfamily\HebrewEzraFont[
-    Path=\LocalFontPath,
-    Script=Hebrew,
-    Scale=1.10
-]{hebrew-ezra.ttf}
-
-\newfontfamily\HebrewOtherFont[
-    Path=\LocalFontPath,
-    Script=Hebrew,
-    Scale=1.10
-]{hebrew-other.ttf}
-
-\newfontfamily\HebrewSquareFont[
-    Path=\LocalFontPath,
-    Script=Hebrew,
-    Scale=1.00
-]{hebrew-square.ttf}
-
-% ------------------------------------------------------------
-% Proto-Sinaitic / Paleo-Hebrew fonts
-% ------------------------------------------------------------
-
+% c. 1800--1500 BCE: Proto-Sinaitic
 \newfontfamily\ProtoSinaiticFifteenthCenturyFont[
     Path=\LocalFontPath,
     Renderer=HarfBuzz,
@@ -101,6 +60,19 @@
     Scale=1.42
 ]{proto-sinaitic-best.ttf}
 
+% c. 1400--1200 BCE: Ugaritic cuneiform alphabet
+\newfontfamily\UgariticFont[
+    Path=\LocalFontPath,
+    Scale=1.22
+]{noto-sans-ugaritic-regular.ttf}
+
+% c. 1050 BCE onward: Phoenician
+\newfontfamily\PhoenicianFont[
+    Path=\LocalFontPath,
+    Scale=1.22
+]{noto-sans-phoenician-regular.ttf}
+
+% c. 1000--500 BCE: Paleo-Hebrew varieties
 \newfontfamily\PaleoHebrewFont[
     Path=\LocalFontPath,
     Renderer=HarfBuzz,
@@ -180,86 +152,190 @@
     Scale=1.42
 ]{paleo-hebrew-isaiah-scroll.ttf}
 
-% ------------------------------------------------------------
-% Chinese, Traditional
-% ------------------------------------------------------------
+% c. 900 BCE onward: Imperial Aramaic
+\newfontfamily\ImperialAramaicFont[
+    Path=\LocalFontPath,
+    Scale=1.22
+]{noto-sans-imperial-aramaic-regular.ttf}
 
-\newfontfamily\ChineseFont[
+% c. 500 BCE onward: square Hebrew traditions
+\newfontfamily\HebrewDavidFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    BoldFont=hebrew-david-bold.ttf,
+    Scale=1.22
+]{hebrew-david.ttf}
+
+\newfontfamily\HebrewEzraFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Scale=1.10
+]{hebrew-ezra.ttf}
+
+\newfontfamily\HebrewOtherFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Scale=1.10
+]{hebrew-other.ttf}
+
+\newfontfamily\HebrewSquareFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Scale=1.00
+]{hebrew-square.ttf}
+
+% Traditional Chinese
+\newfontfamily\TraditionalChineseFont[
     Path=\LocalFontPath,
     Script=CJK,
     Renderer=HarfBuzz,
     Scale=1.00
 ]{NotoSerifCJKTC.otf}
 
-% ------------------------------------------------------------
-% Simple language/font helpers
-% ------------------------------------------------------------
+% ============================================================
+% Principled long commands + short aliases
+% ============================================================
 
-\newcommand{\heb}[1]{{\leavevmode\textdir TRT\HebrewDavidFont #1}}
-\newcommand{\hebezra}[1]{{\leavevmode\textdir TRT\HebrewEzraFont #1}}
-\newcommand{\hebother}[1]{{\leavevmode\textdir TRT\HebrewOtherFont #1}}
-\newcommand{\hebsquare}[1]{{\leavevmode\textdir TRT\HebrewSquareFont #1}}
+\newcommand{\WriteLatin}[1]{{\LatinFont #1}}
+\newcommand{\lat}[1]{\WriteLatin{#1}}
 
-\newcommand{\akk}[1]{{\leavevmode\Cun #1}}
-\newcommand{\uga}[1]{{\UgariticFont #1}}
-\newcommand{\ara}[1]{{\leavevmode\textdir TRT\AramaicFont #1}}
-\newcommand{\phn}[1]{{\leavevmode\textdir TRT\PhoenicianFont #1}}
-\newcommand{\chn}[1]{{\ChineseFont #1}}
+\newcommand{\WriteGreek}[1]{{\GreekFont #1}}
+\newcommand{\grk}[1]{\WriteGreek{#1}}
 
-\ExplSyntaxOn
-\NewDocumentCommand{\egypt}{ m }{
-  {\leavevmode\EgyptianFont\tl_reverse:n { #1 }}
-}
-\NewDocumentCommand{\proto}{ m }{
-  {\leavevmode\textdir TRT\ProtoSinaiticFifteenthCenturyFont\tl_reverse:n { #1 }}
-}
-\NewDocumentCommand{\paleo}{ m }{
-  {\leavevmode\textdir TRT\PaleoHebrewFont\tl_reverse:n { #1 }}
-}
-\ExplSyntaxOff
+\newcommand{\WriteRussian}[1]{{\RussianFont #1}}
+\newcommand{\rus}[1]{\WriteRussian{#1}}
 
-% ------------------------------------------------------------
-% Lua helpers: generate text only, not LaTeX structure
-% ------------------------------------------------------------
+\newcommand{\WriteTraditionalChinese}[1]{{\TraditionalChineseFont #1}}
+\newcommand{\tch}[1]{\WriteTraditionalChinese{#1}}
+
+\newcommand{\WriteCuneiform}[1]{{\leavevmode\CuneiformFont #1}}
+\newcommand{\cun}[1]{\WriteCuneiform{#1}}
+
+\newcommand{\WriteEgyptianHieroglyphs}[1]{{\leavevmode\EgyptianHieroglyphsFont #1}}
+\newcommand{\egy}[1]{\WriteEgyptianHieroglyphs{#1}}
+
+\newcommand{\WriteUgaritic}[1]{{\UgariticFont #1}}
+\newcommand{\uga}[1]{\WriteUgaritic{#1}}
+
+\newcommand{\WriteImperialAramaic}[1]{{\leavevmode\textdir TRT\ImperialAramaicFont #1}}
+\newcommand{\iar}[1]{\WriteImperialAramaic{#1}}
+
+\newcommand{\WritePhoenician}[1]{{\leavevmode\textdir TRT\PhoenicianFont #1}}
+\newcommand{\phn}[1]{\WritePhoenician{#1}}
+
+\newcommand{\WriteHebrewDavid}[1]{{\leavevmode\textdir TRT\HebrewDavidFont #1}}
+\newcommand{\hbd}[1]{\WriteHebrewDavid{#1}}
+
+\newcommand{\WriteHebrewEzra}[1]{{\leavevmode\textdir TRT\HebrewEzraFont #1}}
+\newcommand{\hbe}[1]{\WriteHebrewEzra{#1}}
+
+\newcommand{\WriteHebrewOther}[1]{{\leavevmode\textdir TRT\HebrewOtherFont #1}}
+\newcommand{\hbo}[1]{\WriteHebrewOther{#1}}
+
+\newcommand{\WriteHebrewSquare}[1]{{\leavevmode\textdir TRT\HebrewSquareFont #1}}
+\newcommand{\hbs}[1]{\WriteHebrewSquare{#1}}
+
+\newcommand{\WriteProtoSinaiticFifteenthCentury}[1]{{\ProtoSinaiticFifteenthCenturyFont #1}}
+\newcommand{\psxv}[1]{\WriteProtoSinaiticFifteenthCentury{#1}}
+
+\newcommand{\WriteProtoSinaiticThirteenthCentury}[1]{{\ProtoSinaiticThirteenthCenturyFont #1}}
+\newcommand{\psxiii}[1]{\WriteProtoSinaiticThirteenthCentury{#1}}
+
+\newcommand{\WriteProtoSinaiticIzbetSartah}[1]{{\ProtoSinaiticIzbetSartahFont #1}}
+\newcommand{\psis}[1]{\WriteProtoSinaiticIzbetSartah{#1}}
+
+\newcommand{\WriteProtoSinaiticBest}[1]{{\leavevmode\textdir TRT\ProtoSinaiticBestFont #1}}
+\newcommand{\psb}[1]{\WriteProtoSinaiticBest{#1}}
+
+\newcommand{\WritePaleoHebrewStandard}[1]{{\PaleoHebrewFont #1}}
+\newcommand{\phs}[1]{\WritePaleoHebrewStandard{#1}}
+
+\newcommand{\WritePaleoHebrewRobo}[1]{{\leavevmode\textdir TRT\PaleoHebrewRoboFont #1}}
+\newcommand{\phr}[1]{\WritePaleoHebrewRobo{#1}}
+
+\newcommand{\WritePaleoHebrewTelZayit}[1]{{\PaleoHebrewTelZayitFont #1}}
+\newcommand{\phtz}[1]{\WritePaleoHebrewTelZayit{#1}}
+
+\newcommand{\WritePaleoHebrewGezer}[1]{{\PaleoHebrewGezerFont #1}}
+\newcommand{\phg}[1]{\WritePaleoHebrewGezer{#1}}
+
+\newcommand{\WritePaleoHebrewTelDan}[1]{{\PaleoHebrewTelDanFont #1}}
+\newcommand{\phtd}[1]{\WritePaleoHebrewTelDan{#1}}
+
+\newcommand{\WritePaleoHebrewMoabite}[1]{{\PaleoHebrewMoabiteFont #1}}
+\newcommand{\phm}[1]{\WritePaleoHebrewMoabite{#1}}
+
+\newcommand{\WritePaleoHebrewSiloam}[1]{{\PaleoHebrewSiloamFont #1}}
+\newcommand{\phsi}[1]{\WritePaleoHebrewSiloam{#1}}
+
+\newcommand{\WritePaleoHebrewKetefHinnomA}[1]{{\PaleoHebrewKetefHinnomAFont #1}}
+\newcommand{\phka}[1]{\WritePaleoHebrewKetefHinnomA{#1}}
+
+\newcommand{\WritePaleoHebrewKetefHinnomB}[1]{{\PaleoHebrewKetefHinnomBFont #1}}
+\newcommand{\phkb}[1]{\WritePaleoHebrewKetefHinnomB{#1}}
+
+\newcommand{\WritePaleoHebrewLachishA}[1]{{\PaleoHebrewLachishAFont #1}}
+\newcommand{\phla}[1]{\WritePaleoHebrewLachishA{#1}}
+
+\newcommand{\WritePaleoHebrewLachishB}[1]{{\PaleoHebrewLachishBFont #1}}
+\newcommand{\phlb}[1]{\WritePaleoHebrewLachishB{#1}}
+
+\newcommand{\WritePaleoHebrewLachishC}[1]{{\PaleoHebrewLachishCFont #1}}
+\newcommand{\phlc}[1]{\WritePaleoHebrewLachishC{#1}}
+
+\newcommand{\WritePaleoHebrewIsaiahScroll}[1]{{\PaleoHebrewIsaiahScrollFont #1}}
+\newcommand{\phis}[1]{\WritePaleoHebrewIsaiahScroll{#1}}
+
+% ============================================================
+% Lua: generate text only
+% ============================================================
 
 \directlua{
-    demo = {}
+    historydemo = {}
 
-    function demo.hello()
-        tex.sprint("Hello from Lua.")
+    function historydemo.say(s)
+        tex.sprint(s)
     end
 
-    function demo.square(n)
-        return n * n
+    function historydemo.period(name, date)
+        tex.sprint(name .. " -- " .. date)
     end
 
-    function demo.square_sentence(n)
-        tex.sprint("Lua computed that " .. n .. " squared is " .. demo.square(n) .. ".")
+    function historydemo.count()
+        local steps = {
+            "cuneiform",
+            "hieroglyphs",
+            "proto-sinaitic",
+            "ugaritic",
+            "phoenician",
+            "paleo-hebrew",
+            "aramaic",
+            "hebrew",
+            "greek",
+            "latin",
+            "chinese"
+        }
+        tex.sprint(table.concat(steps, " -> "))
     end
 
-    function demo.count_words()
-        local words = {"one", "two", "three", "four", "five"}
-        tex.sprint(table.concat(words, ", "))
+    function historydemo.traditional_chinese()
+        tex.sprint("文字的歷史也是人的歷史。")
     end
 
-    function demo.traditional_chinese()
-        tex.sprint("這一句繁體中文是由 Lua 產生的。")
+    function historydemo.greek()
+        tex.sprint("γράμματα καὶ φωνή")
     end
 
-    function demo.greek()
-        tex.sprint("Ελληνικά από Lua.")
+    function historydemo.russian()
+        tex.sprint("буквы и звуки")
     end
 
-    function demo.russian()
-        tex.sprint("Русский текст из Lua.")
-    end
-
-    function demo.hebrew()
-        tex.sprint("עברית מ Lua")
+    function historydemo.hebrew()
+        tex.sprint("אותיות וקולות")
     end
 }
 
-\title{Hello, Lua\LaTeX\ Fonts}
+\title{Hello, History of the Alphabet}
 \author{A.~U.~Thor}
 \date{\today}
 
@@ -267,113 +343,250 @@
 
 \maketitle
 
-\section{Plain Lua}
+\section{The Sequence}
 
-\directlua{demo.hello()}
+\directlua{historydemo.count()}
 
-\directlua{demo.square_sentence(12)}
+\section{Cuneiform}
 
-Lua can also join a list:
+\directlua{historydemo.period("Cuneiform", "c. 3200 BCE onward")}
 
-\directlua{demo.count_words()}
+\WriteCuneiform{𒀭𒂗𒆤}
 
-\section{Modern Languages}
+Short alias:
 
-English: Hello, world.
+\cun{𒀭𒂗𒆤}
 
-Greek: {\GreekFont Ελληνικά}
+\section{Egyptian Hieroglyphs}
 
-Greek from Lua: {\GreekFont \directlua{demo.greek()}}
+\directlua{historydemo.period("Egyptian hieroglyphs", "c. 3200 BCE onward")}
 
-Russian: {\RussianFont Русский}
+\WriteEgyptianHieroglyphs{𓀀𓁐𓂀𓃀𓆣}
 
-Russian from Lua: {\RussianFont \directlua{demo.russian()}}
+Short alias:
 
-Traditional Chinese: \chn{繁體中文}
+\egy{𓀀𓁐𓂀𓃀𓆣}
 
-Traditional Chinese from Lua: \chn{\directlua{demo.traditional_chinese()}}
+\section{Proto-Sinaitic}
 
-\section{Hebrew Fonts}
+\directlua{historydemo.period("Proto-Sinaitic", "c. 1800--1500 BCE")}
 
-David: \heb{בראשית ברא אלהים}
+Fifteenth-century style:
 
-Ezra: \hebezra{בראשית ברא אלהים}
+\WriteProtoSinaiticFifteenthCentury{ABGDHWZXJY}
 
-Other: \hebother{בראשית ברא אלהים}
+Thirteenth-century style:
 
-Square: \hebsquare{בראשית ברא אלהים}
+\WriteProtoSinaiticThirteenthCentury{ABGDHWZXJY}
 
-Hebrew from Lua: \heb{\directlua{demo.hebrew()}}
+Izbet Sartah style:
 
-\section{Ancient Near Eastern Fonts}
+\WriteProtoSinaiticIzbetSartah{ABGDHWZXJY}
 
-Cuneiform: \akk{𒀭𒂗𒆤}
+Best Hebrew-codepoint style:
 
-Ugaritic: \uga{𐎀𐎁𐎂𐎃𐎄}
+\WriteProtoSinaiticBest{אבגדהוזחטי}
 
-Imperial Aramaic: \ara{𐡀𐡁𐡂𐡃𐡄}
+Aliases:
 
-Phoenician: \phn{𐤀𐤁𐤂𐤃𐤄}
+\psxv{ABGDHWZXJY}
 
-Egyptian: \egypt{𓀀𓁐𓂀𓃀𓆣}
+\psxiii{ABGDHWZXJY}
 
-\section{Proto-Sinaitic and Paleo-Hebrew Fonts}
+\psis{ABGDHWZXJY}
 
-Proto-Sinaitic 15th century:
-{\ProtoSinaiticFifteenthCenturyFont ABGDHWZXJY}
+\psb{אבגדהוזחטי}
 
-Proto-Sinaitic 13th century:
-{\ProtoSinaiticThirteenthCenturyFont ABGDHWZXJY}
+\section{Ugaritic}
 
-Proto-Sinaitic Izbet Sartah:
-{\ProtoSinaiticIzbetSartahFont ABGDHWZXJY}
+\directlua{historydemo.period("Ugaritic alphabetic cuneiform", "c. 1400--1200 BCE")}
 
-Proto-Sinaitic Best, Hebrew codepoints:
-{\leavevmode\textdir TRT\ProtoSinaiticBestFont אבגדהוזחטי}
+\WriteUgaritic{𐎀𐎁𐎂𐎃𐎄}
 
-Paleo Hebrew standard:
-{\PaleoHebrewFont ABGDHWZXJY}
+Short alias:
 
-Paleo Hebrew Robo, Hebrew codepoints:
-{\leavevmode\textdir TRT\PaleoHebrewRoboFont אבגדהוזחטי}
+\uga{𐎀𐎁𐎂𐎃𐎄}
 
-Paleo Hebrew Tel Zayit:
-{\PaleoHebrewTelZayitFont ABGDHWZXJY}
+\section{Phoenician}
 
-Paleo Hebrew Gezer:
-{\PaleoHebrewGezerFont ABGDHWZXJY}
+\directlua{historydemo.period("Phoenician", "c. 1050 BCE onward")}
 
-Paleo Hebrew Tel Dan:
-{\PaleoHebrewTelDanFont ABGDHWZXJY}
+\WritePhoenician{𐤀𐤁𐤂𐤃𐤄}
 
-Paleo Hebrew Moabite:
-{\PaleoHebrewMoabiteFont ABGDHWZXJY}
+Short alias:
 
-Paleo Hebrew Siloam:
-{\PaleoHebrewSiloamFont ABGDHWZXJY}
+\phn{𐤀𐤁𐤂𐤃𐤄}
 
-Paleo Hebrew Ketef Hinnom A:
-{\PaleoHebrewKetefHinnomAFont ABGDHWZXJY}
+\section{Paleo-Hebrew}
 
-Paleo Hebrew Ketef Hinnom B:
-{\PaleoHebrewKetefHinnomBFont ABGDHWZXJY}
+\directlua{historydemo.period("Paleo-Hebrew", "c. 1000--500 BCE")}
 
-Paleo Hebrew Lachish A:
-{\PaleoHebrewLachishAFont ABGDHWZXJY}
+Standard:
 
-Paleo Hebrew Lachish B:
-{\PaleoHebrewLachishBFont ABGDHWZXJY}
+\WritePaleoHebrewStandard{ABGDHWZXJY}
 
-Paleo Hebrew Lachish C:
-{\PaleoHebrewLachishCFont ABGDHWZXJY}
+Robo, Hebrew codepoints:
 
-Paleo Hebrew Isaiah Scroll:
-{\PaleoHebrewIsaiahScrollFont ABGDHWZXJY}
+\WritePaleoHebrewRobo{אבגדהוזחטי}
+
+Tel Zayit:
+
+\WritePaleoHebrewTelZayit{ABGDHWZXJY}
+
+Gezer:
+
+\WritePaleoHebrewGezer{ABGDHWZXJY}
+
+Tel Dan:
+
+\WritePaleoHebrewTelDan{ABGDHWZXJY}
+
+Moabite:
+
+\WritePaleoHebrewMoabite{ABGDHWZXJY}
+
+Siloam:
+
+\WritePaleoHebrewSiloam{ABGDHWZXJY}
+
+Ketef Hinnom A:
+
+\WritePaleoHebrewKetefHinnomA{ABGDHWZXJY}
+
+Ketef Hinnom B:
+
+\WritePaleoHebrewKetefHinnomB{ABGDHWZXJY}
+
+Lachish A:
+
+\WritePaleoHebrewLachishA{ABGDHWZXJY}
+
+Lachish B:
+
+\WritePaleoHebrewLachishB{ABGDHWZXJY}
+
+Lachish C:
+
+\WritePaleoHebrewLachishC{ABGDHWZXJY}
+
+Isaiah Scroll:
+
+\WritePaleoHebrewIsaiahScroll{ABGDHWZXJY}
+
+Aliases:
+
+\phs{ABGDHWZXJY}
+
+\phr{אבגדהוזחטי}
+
+\phtz{ABGDHWZXJY}
+
+\phg{ABGDHWZXJY}
+
+\phtd{ABGDHWZXJY}
+
+\phm{ABGDHWZXJY}
+
+\phsi{ABGDHWZXJY}
+
+\phka{ABGDHWZXJY}
+
+\phkb{ABGDHWZXJY}
+
+\phla{ABGDHWZXJY}
+
+\phlb{ABGDHWZXJY}
+
+\phlc{ABGDHWZXJY}
+
+\phis{ABGDHWZXJY}
+
+\section{Imperial Aramaic}
+
+\directlua{historydemo.period("Imperial Aramaic", "c. 900 BCE onward")}
+
+\WriteImperialAramaic{𐡀𐡁𐡂𐡃𐡄}
+
+Short alias:
+
+\iar{𐡀𐡁𐡂𐡃𐡄}
+
+\section{Square Hebrew}
+
+\directlua{historydemo.period("Square Hebrew", "c. 500 BCE onward")}
+
+David:
+
+\WriteHebrewDavid{בראשית ברא אלהים}
+
+Ezra:
+
+\WriteHebrewEzra{בראשית ברא אלהים}
+
+Other:
+
+\WriteHebrewOther{בראשית ברא אלהים}
+
+Square:
+
+\WriteHebrewSquare{בראשית ברא אלהים}
+
+Hebrew from Lua:
+
+\WriteHebrewDavid{\directlua{historydemo.hebrew()}}
+
+Aliases:
+
+\hbd{בראשית ברא אלהים}
+
+\hbe{בראשית ברא אלהים}
+
+\hbo{בראשית ברא אלהים}
+
+\hbs{בראשית ברא אלהים}
+
+\section{Greek}
+
+\directlua{historydemo.period("Greek alphabet", "c. 800 BCE onward")}
+
+\WriteGreek{Ελληνικά}
+
+Greek from Lua:
+
+\WriteGreek{\directlua{historydemo.greek()}}
+
+Short alias:
+
+\grk{Ελληνικά}
+
+\section{Latin}
+
+\directlua{historydemo.period("Latin alphabet", "c. 700 BCE onward")}
+
+\WriteLatin{The quick brown fox jumps over the lazy dog.}
+
+Short alias:
+
+\lat{Sphinx of black quartz, judge my vow.}
+
+\section{Traditional Chinese}
+
+\directlua{historydemo.period("Traditional Chinese", "oracle-bone roots c. 1200 BCE; traditional characters later standard forms")}
+
+\WriteTraditionalChinese{繁體中文}
+
+Traditional Chinese from Lua:
+
+\WriteTraditionalChinese{\directlua{historydemo.traditional_chinese()}}
+
+Short alias:
+
+\tch{文字的歷史也是人的歷史。}
 
 \section{Conclusion}
 
-This document is intentionally small: font declarations at the top,
-tiny helpers for each writing system, and bare \verb|\directlua|
-functions for generated text.
+This document is not a full history. It is a Lua\LaTeX\ font walk:
+local font declarations, principled writing-system commands, short aliases,
+and small Lua functions that generate ordinary text.
 
 \end{document}
