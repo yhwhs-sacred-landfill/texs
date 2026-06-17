@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+import subprocess
+from pathlib import Path
+from fontTools.ttLib import TTCollection, TTFont
+
+OUT = Path("fonts")
+OUT.mkdir(exist_ok=True)
+
+def fc_file(name):
+    return subprocess.check_output(
+        ["fc-match", "-f", "%{file}\n", name],
+        text=True,
+    ).strip()
+
+def copy_font(name, out):
+    src = Path(fc_file(name))
+    dst = OUT / out
+
+    print(f"{name}: {src} -> {dst}")
+
+    if src.suffix.lower() == ".ttc":
+        coll = TTCollection(str(src))
+        # Usually SC is index 2-ish, but search names instead of guessing.
+        for font in coll.fonts:
+            names = "\n".join(
+                str(n.toUnicode()) for n in font["name"].names
+            )
+            if name in names:
+                font.save(dst)
+                return
+        coll.fonts[0].save(dst)
+    else:
+        dst.write_bytes(src.read_bytes())
+
+copy_font("Noto Serif", "NotoSerif.ttf")
+copy_font("Noto Serif:style=Bold", "NotoSerif-Bold.ttf")
+copy_font("Noto Serif Hebrew", "NotoSerifHebrew.ttf")
+copy_font("Noto Naskh Arabic", "NotoNaskhArabic.ttf")
+copy_font("Noto Serif CJK TC", "NotoSerifCJKTC.otf")

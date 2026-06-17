@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+
+\usepackage[no-math]{fontspec}
+\usepackage{xparse}
+\usepackage{luabidi}
+
+\newcommand{\LocalFontPath}{./fonts/}
+
+\setmainfont{FreeSerif}
+\newfontfamily\EnglishFont{FreeSerif}
+\newfontfamily\GreekFont{FreeSerif}
+\newfontfamily\RussianFont{FreeSerif}
+
+% ------------------------------------------------------------
+% Ancient / historical fonts
+% ------------------------------------------------------------
+
+\newfontfamily\Cun[
+    Path=\LocalFontPath,
+    Scale=1.22
+]{noto-sans-cuneiform-regular.ttf}
+
+\newfontfamily\UgariticFont[
+    Path=\LocalFontPath,
+    Scale=1.22
+]{noto-sans-ugaritic-regular.ttf}
+
+\newfontfamily\AramaicFont[
+    Path=\LocalFontPath,
+    Scale=1.22
+]{noto-sans-imperial-aramaic-regular.ttf}
+
+\newfontfamily\PhoenicianFont[
+    Path=\LocalFontPath,
+    Scale=1.22
+]{noto-sans-phoenician-regular.ttf}
+
+\newfontfamily\EgyptianFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.9,
+    FakeBold=2.0
+]{egyptian-hieroglyphs-regular-noto-sans.ttf}
+
+% ------------------------------------------------------------
+% Hebrew fonts
+% ------------------------------------------------------------
+
+\newfontfamily\HebrewDavidFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    BoldFont=hebrew-david-bold.ttf,
+    Scale=1.22
+]{hebrew-david.ttf}
+
+\newfontfamily\HebrewEzraFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Scale=1.10
+]{hebrew-ezra.ttf}
+
+\newfontfamily\HebrewOtherFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Scale=1.10
+]{hebrew-other.ttf}
+
+\newfontfamily\HebrewSquareFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Scale=1.00
+]{hebrew-square.ttf}
+
+% ------------------------------------------------------------
+% Proto-Sinaitic / Paleo-Hebrew fonts
+% ------------------------------------------------------------
+
+\newfontfamily\ProtoSinaiticFifteenthCenturyFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{proto-sinaitic-15.ttf}
+
+\newfontfamily\ProtoSinaiticThirteenthCenturyFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{proto-sinaitic-13.ttf}
+
+\newfontfamily\ProtoSinaiticIzbetSartahFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{proto-sinaitic-13-izbet-sartah.ttf}
+
+\newfontfamily\ProtoSinaiticBestFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Renderer=HarfBuzz,
+    BoldFont=proto-sinaitic-best-bold.ttf,
+    Scale=1.42
+]{proto-sinaitic-best.ttf}
+
+\newfontfamily\PaleoHebrewFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew.ttf}
+
+\newfontfamily\PaleoHebrewRoboFont[
+    Path=\LocalFontPath,
+    Script=Hebrew,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-robo.ttf}
+
+\newfontfamily\PaleoHebrewTelZayitFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-tel-zayit.ttf}
+
+\newfontfamily\PaleoHebrewGezerFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-gezer.ttf}
+
+\newfontfamily\PaleoHebrewTelDanFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-tel-dan.ttf}
+
+\newfontfamily\PaleoHebrewMoabiteFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-moabite.ttf}
+
+\newfontfamily\PaleoHebrewSiloamFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-siloam.ttf}
+
+\newfontfamily\PaleoHebrewKetefHinnomAFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-ketef-hinnom-1.ttf}
+
+\newfontfamily\PaleoHebrewKetefHinnomBFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-ketef-hinnom-2.ttf}
+
+\newfontfamily\PaleoHebrewLachishAFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-lachish-3.ttf}
+
+\newfontfamily\PaleoHebrewLachishBFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-lachish-4.ttf}
+
+\newfontfamily\PaleoHebrewLachishCFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-lachish-5.ttf}
+
+\newfontfamily\PaleoHebrewIsaiahScrollFont[
+    Path=\LocalFontPath,
+    Renderer=HarfBuzz,
+    Scale=1.42
+]{paleo-hebrew-isaiah-scroll.ttf}
+
+% ------------------------------------------------------------
+% Chinese, Traditional
+% ------------------------------------------------------------
+
+\newfontfamily\ChineseFont[
+    Path=\LocalFontPath,
+    Script=CJK,
+    Renderer=HarfBuzz,
+    Scale=1.00
+]{NotoSerifCJKTC.otf}
+
+% ------------------------------------------------------------
+% Simple language/font helpers
+% ------------------------------------------------------------
+
+\newcommand{\heb}[1]{{\leavevmode\textdir TRT\HebrewDavidFont #1}}
+\newcommand{\hebezra}[1]{{\leavevmode\textdir TRT\HebrewEzraFont #1}}
+\newcommand{\hebother}[1]{{\leavevmode\textdir TRT\HebrewOtherFont #1}}
+\newcommand{\hebsquare}[1]{{\leavevmode\textdir TRT\HebrewSquareFont #1}}
+
+\newcommand{\akk}[1]{{\leavevmode\Cun #1}}
+\newcommand{\uga}[1]{{\UgariticFont #1}}
+\newcommand{\ara}[1]{{\leavevmode\textdir TRT\AramaicFont #1}}
+\newcommand{\phn}[1]{{\leavevmode\textdir TRT\PhoenicianFont #1}}
+\newcommand{\chn}[1]{{\ChineseFont #1}}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\egypt}{ m }{
+  {\leavevmode\EgyptianFont\tl_reverse:n { #1 }}
+}
+\NewDocumentCommand{\proto}{ m }{
+  {\leavevmode\textdir TRT\ProtoSinaiticFifteenthCenturyFont\tl_reverse:n { #1 }}
+}
+\NewDocumentCommand{\paleo}{ m }{
+  {\leavevmode\textdir TRT\PaleoHebrewFont\tl_reverse:n { #1 }}
+}
+\ExplSyntaxOff
+
+% ------------------------------------------------------------
+% Lua helpers: generate text only, not LaTeX structure
+% ------------------------------------------------------------
+
+\directlua{
+    demo = {}
+
+    function demo.hello()
+        tex.sprint("Hello from Lua.")
+    end
+
+    function demo.square(n)
+        return n * n
+    end
+
+    function demo.square_sentence(n)
+        tex.sprint("Lua computed that " .. n .. " squared is " .. demo.square(n) .. ".")
+    end
+
+    function demo.count_words()
+        local words = {"one", "two", "three", "four", "five"}
+        tex.sprint(table.concat(words, ", "))
+    end
+
+    function demo.traditional_chinese()
+        tex.sprint("這一句繁體中文是由 Lua 產生的。")
+    end
+
+    function demo.greek()
+        tex.sprint("Ελληνικά από Lua.")
+    end
+
+    function demo.russian()
+        tex.sprint("Русский текст из Lua.")
+    end
+
+    function demo.hebrew()
+        tex.sprint("עברית מ Lua")
+    end
+}
+
+\title{Hello, Lua\LaTeX\ Fonts}
+\author{A.~U.~Thor}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Plain Lua}
+
+\directlua{demo.hello()}
+
+\directlua{demo.square_sentence(12)}
+
+Lua can also join a list:
+
+\directlua{demo.count_words()}
+
+\section{Modern Languages}
+
+English: Hello, world.
+
+Greek: {\GreekFont Ελληνικά}
+
+Greek from Lua: {\GreekFont \directlua{demo.greek()}}
+
+Russian: {\RussianFont Русский}
+
+Russian from Lua: {\RussianFont \directlua{demo.russian()}}
+
+Traditional Chinese: \chn{繁體中文}
+
+Traditional Chinese from Lua: \chn{\directlua{demo.traditional_chinese()}}
+
+\section{Hebrew Fonts}
+
+David: \heb{בראשית ברא אלהים}
+
+Ezra: \hebezra{בראשית ברא אלהים}
+
+Other: \hebother{בראשית ברא אלהים}
+
+Square: \hebsquare{בראשית ברא אלהים}
+
+Hebrew from Lua: \heb{\directlua{demo.hebrew()}}
+
+\section{Ancient Near Eastern Fonts}
+
+Cuneiform: \akk{𒀭𒂗𒆤}
+
+Ugaritic: \uga{𐎀𐎁𐎂𐎃𐎄}
+
+Imperial Aramaic: \ara{𐡀𐡁𐡂𐡃𐡄}
+
+Phoenician: \phn{𐤀𐤁𐤂𐤃𐤄}
+
+Egyptian: \egypt{𓀀𓁐𓂀𓃀𓆣}
+
+\section{Proto-Sinaitic and Paleo-Hebrew Fonts}
+
+Proto-Sinaitic 15th century:
+{\ProtoSinaiticFifteenthCenturyFont ABGDHWZXJY}
+
+Proto-Sinaitic 13th century:
+{\ProtoSinaiticThirteenthCenturyFont ABGDHWZXJY}
+
+Proto-Sinaitic Izbet Sartah:
+{\ProtoSinaiticIzbetSartahFont ABGDHWZXJY}
+
+Proto-Sinaitic Best, Hebrew codepoints:
+{\leavevmode\textdir TRT\ProtoSinaiticBestFont אבגדהוזחטי}
+
+Paleo Hebrew standard:
+{\PaleoHebrewFont ABGDHWZXJY}
+
+Paleo Hebrew Robo, Hebrew codepoints:
+{\leavevmode\textdir TRT\PaleoHebrewRoboFont אבגדהוזחטי}
+
+Paleo Hebrew Tel Zayit:
+{\PaleoHebrewTelZayitFont ABGDHWZXJY}
+
+Paleo Hebrew Gezer:
+{\PaleoHebrewGezerFont ABGDHWZXJY}
+
+Paleo Hebrew Tel Dan:
+{\PaleoHebrewTelDanFont ABGDHWZXJY}
+
+Paleo Hebrew Moabite:
+{\PaleoHebrewMoabiteFont ABGDHWZXJY}
+
+Paleo Hebrew Siloam:
+{\PaleoHebrewSiloamFont ABGDHWZXJY}
+
+Paleo Hebrew Ketef Hinnom A:
+{\PaleoHebrewKetefHinnomAFont ABGDHWZXJY}
+
+Paleo Hebrew Ketef Hinnom B:
+{\PaleoHebrewKetefHinnomBFont ABGDHWZXJY}
+
+Paleo Hebrew Lachish A:
+{\PaleoHebrewLachishAFont ABGDHWZXJY}
+
+Paleo Hebrew Lachish B:
+{\PaleoHebrewLachishBFont ABGDHWZXJY}
+
+Paleo Hebrew Lachish C:
+{\PaleoHebrewLachishCFont ABGDHWZXJY}
+
+Paleo Hebrew Isaiah Scroll:
+{\PaleoHebrewIsaiahScrollFont ABGDHWZXJY}
+
+\section{Conclusion}
+
+This document is intentionally small: font declarations at the top,
+tiny helpers for each writing system, and bare \verb|\directlua|
+functions for generated text.
+
+\end{document}
