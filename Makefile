@@ -1,4 +1,4 @@
-SUBDIRS := $(dir $(wildcard */Makefile */makefile))
+SUBDIRS := $(dir $(wildcard */Makefile))
 
 TARGETS := default pdf dvi clean
 
@@ -6,6 +6,5 @@ TARGETS := default pdf dvi clean
 
 $(TARGETS):
 	@for d in $(SUBDIRS); do \
-		echo "==> $$d: make $@"; \
 		$(MAKE) -C "$$d" $@ || exit $$?; \
 	done

@@ -184,6 +184,14 @@
     Scale=1.00
 ]{hebrew-square.ttf}
 
+% c. 3rd century BCE onward: Brahmi
+\newfontfamily\BrahmiFont[
+    Path=\LocalFontPath,
+    Script=Brahmi,
+    Renderer=HarfBuzz,
+    Scale=1.18
+]{NotoSansBrahmi-Regular.ttf}
+
 % Traditional Chinese
 \newfontfamily\TraditionalChineseFont[
     Path=\LocalFontPath,
@@ -191,6 +199,25 @@
     Renderer=HarfBuzz,
     Scale=1.00
 ]{NotoSerifCJKTC.otf}
+
+% Modern CJK forms
+\newfontfamily\SimplifiedChineseFont[
+    Script=CJK,
+    Renderer=HarfBuzz,
+    Scale=1.00
+]{Noto Sans CJK SC}
+
+\newfontfamily\JapaneseFont[
+    Script=CJK,
+    Renderer=HarfBuzz,
+    Scale=1.00
+]{Noto Sans CJK JP}
+
+\newfontfamily\KoreanFont[
+    Script=CJK,
+    Renderer=HarfBuzz,
+    Scale=1.00
+]{Noto Sans CJK KR}
 
 % ============================================================
 % Principled long commands + short aliases
@@ -207,6 +234,18 @@
 
 \newcommand{\WriteTraditionalChinese}[1]{{\TraditionalChineseFont #1}}
 \newcommand{\tch}[1]{\WriteTraditionalChinese{#1}}
+
+\newcommand{\WriteSimplifiedChinese}[1]{{\SimplifiedChineseFont #1}}
+\newcommand{\sch}[1]{\WriteSimplifiedChinese{#1}}
+
+\newcommand{\WriteJapanese}[1]{{\JapaneseFont #1}}
+\newcommand{\jpn}[1]{\WriteJapanese{#1}}
+
+\newcommand{\WriteKorean}[1]{{\KoreanFont #1}}
+\newcommand{\kor}[1]{\WriteKorean{#1}}
+
+\newcommand{\WriteBrahmi}[1]{{\BrahmiFont #1}}
+\newcommand{\bra}[1]{\WriteBrahmi{#1}}
 
 \newcommand{\WriteCuneiform}[1]{{\leavevmode\CuneiformFont #1}}
 \newcommand{\cun}[1]{\WriteCuneiform{#1}}
@@ -346,13 +385,32 @@
             "hebrew",
             "greek",
             "latin",
-            "chinese"
+            "brahmi",
+            "chinese",
+            "japanese",
+            "korean"
         }
         tex.sprint(table.concat(steps, " -> "))
     end
 
     function historydemo.traditional_chinese()
         tex.sprint("文字的歷史也是人的歷史。")
+    end
+
+    function historydemo.simplified_chinese()
+        tex.sprint("文字的历史也是人的历史。")
+    end
+
+    function historydemo.japanese()
+        tex.sprint("文字の歴史も人の歴史です。")
+    end
+
+    function historydemo.korean()
+        tex.sprint("문자의 역사도 사람의 역사입니다.")
+    end
+
+    function historydemo.brahmi()
+        tex.sprint("𑀅𑀆𑀇𑀈𑀉")
     end
 
     function historydemo.greek()
@@ -538,6 +596,16 @@
 
 \TutorialExample{Short alias}{\lat{Sphinx of black quartz, judge my vow.}}
 
+\section{Brahmi}
+
+\directlua{historydemo.period("Brahmi", "c. 3rd century BCE onward")}
+
+\TutorialExampleWithCommand{Long command}{\WriteBrahmi{<Brahmi text>}}{\WriteBrahmi{𑀩𑁆𑀭𑀸𑀳𑁆𑀫𑀻}}
+
+\TutorialExample{Brahmi from Lua}{\WriteBrahmi{\directlua{historydemo.brahmi()}}}
+
+\TutorialExampleWithCommand{Short alias}{\bra{<Brahmi text>}}{\bra{𑀅𑀆𑀇𑀈𑀉}}
+
 \section{Traditional Chinese}
 
 \directlua{historydemo.period("Traditional Chinese", "oracle-bone roots c. 1200 BCE; traditional characters later standard forms")}
@@ -547,6 +615,36 @@
 \TutorialExample{Traditional Chinese from Lua}{\WriteTraditionalChinese{\directlua{historydemo.traditional_chinese()}}}
 
 \TutorialExampleWithCommand{Short alias}{\tch{<Traditional Chinese text>}}{\tch{文字的歷史也是人的歷史。}}
+
+\section{Simplified Chinese}
+
+\directlua{historydemo.period("Simplified Chinese", "modern standard simplified forms")}
+
+\TutorialExampleWithCommand{Long command}{\WriteSimplifiedChinese{<Simplified Chinese text>}}{\WriteSimplifiedChinese{简体中文}}
+
+\TutorialExample{Simplified Chinese from Lua}{\WriteSimplifiedChinese{\directlua{historydemo.simplified_chinese()}}}
+
+\TutorialExampleWithCommand{Short alias}{\sch{<Simplified Chinese text>}}{\sch{文字的历史也是人的历史。}}
+
+\section{Japanese}
+
+\directlua{historydemo.period("Japanese", "kana traditions c. 9th century CE onward")}
+
+\TutorialExampleWithCommand{Long command}{\WriteJapanese{<Japanese text>}}{\WriteJapanese{日本語}}
+
+\TutorialExample{Japanese from Lua}{\WriteJapanese{\directlua{historydemo.japanese()}}}
+
+\TutorialExampleWithCommand{Short alias}{\jpn{<Japanese text>}}{\jpn{文字の歴史も人の歴史です。}}
+
+\section{Korean}
+
+\directlua{historydemo.period("Korean Hangul", "created in 1443 CE; promulgated in 1446 CE")}
+
+\TutorialExampleWithCommand{Long command}{\WriteKorean{<Korean text>}}{\WriteKorean{한국어}}
+
+\TutorialExample{Korean from Lua}{\WriteKorean{\directlua{historydemo.korean()}}}
+
+\TutorialExampleWithCommand{Short alias}{\kor{<Korean text>}}{\kor{문자의 역사도 사람의 역사입니다.}}
 
 \section{Conclusion}
 
