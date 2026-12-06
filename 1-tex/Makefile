@@ -2,11 +2,15 @@ MAIN       := tex
 PDF        := $(MAIN).pdf
 DVI        := $(MAIN).dvi
 TEX        := tex -interaction=nonstopmode 
-PDFTEX     := pdftex -interaction=nonstopmode 
+PDFTEX     := pdftex -interaction=nonstopmode -halt-on-error
+OPEN       ?= xdg-open
+
+.PHONY: pdf openpdf
+.DELETE_ON_ERROR:
 
 default: pdf
 
-pdf: $(PDF) openpdf
+pdf: openpdf
 
 dvi: $(DVI) opendvi
 
@@ -16,8 +20,8 @@ $(PDF): $(MAIN).tex
 $(DVI): $(MAIN).tex
 	$(TEX) $(MAIN).tex
 
-openpdf:
-	@xdg-open $(PDF) >/dev/null 2>&1 &
+openpdf: $(PDF)
+	$(OPEN) "$(PDF)"
 
 opendvi:
 	@xdg-open $(DVI) >/dev/null 2>&1 &
