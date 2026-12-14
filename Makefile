@@ -10,3 +10,7 @@ $(TARGETS):
 	done
 
 open-pdf: pdf
+
+
+.PHONY: db
+db: ; @cat -- EDITING.md
